@@ -1,0 +1,451 @@
+NOMBRE: [Johansel Beltre de Leon]
+PRÁCTICA: 1 — Mi Sitio Favorito
+
+--- index.html ---
+[<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mi lugar favorito</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="inicio">
+            <h1>Mi lugar favorito</h1>
+            <hr>
+
+            <h2>Inicio</h2>
+            <p>Bienvenid@ a mi lugar favorito, aqui estan 2 de mis video juegos favoritos, The leyend of Zelda y Smash
+                bros, encontraran 2 secciones mas, una centrada en cada uno de estos juegos:
+            </p>
+
+        </div>
+
+        <div class="zelda">
+            <h2>The legend of zelda</h2>
+            <img width="200" height="100"
+                src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Zelda_Logo.svg?utm_source=an.wikipedia.org&utm_campaign=index&utm_content=original"
+                alt="Este es el icono de The Legend of Zelda">
+            <p>The Legend of Zelda es una serie de videojuegos de acción-aventura creada por los diseñadores japoneses
+                Shigeru Miyamoto y Takashi Tezuka, y desarrollada por Nintendo, empresa que también se encarga de su
+                distribución internacional. Su trama por lo general describe las heroicas aventuras del joven guerrero
+                Link, que debe enfrentarse a peligros y resolver acertijos para ayudar a la Princesa Zelda a derrotar a
+                Ganondorf y salvar su hogar, el reino de Hyrule.</p>
+
+            <button class="boton_zelda" onclick="window.location.href='Zelda.html'">Ir a la pagina de The Legend of
+                Zelda
+            </button>
+
+
+        </div>
+
+        <div class="smash">
+            <h2>Super Smash Bros</h2>
+            <img width="260" height="100" src="imagenes/Smash/descarga-Photoroom.png"
+                alt="Este es el icono de Super Smash Bros">
+            <p>Super Smash Bros. es un juego de lucha de plataformas y la primera entrega de la serie Super Smash Bros.
+                Fue lanzado para Nintendo 64 en 1999 y creado por Nintendo y HAL Laboratory. Jugando como uno de los
+                personajes de Nintendo, los jugadores buscan derrotar a sus oponentes lanzándolos fuera de la pantalla.
+                El juego también incluye varios escenarios y objetos con temática de Nintendo. A diferencia de sus
+                secuelas, Super Smash Bros. recibió una clasificación "Para todos" por parte de la Entertainment
+                Software Rating Board .</p>
+
+            <button class="boton_smash" onclick="window.location.href='Smash.html'">Ir a la pagina de Super Smash
+                Bros</button>
+        </div>
+
+        <div class="menu">
+            <ul>
+                <li class="inicio"><a href="index.html">Inicio</a></li>
+                <li class="smash"><a href="Smash.html">Super Smash Bros</a></li>
+                <li class="zelda"><a href="Zelda.html">The Legend of Zelda</a></li>
+            </ul>
+
+
+            <br>
+
+            <hr>
+            <p>
+                Gracias por visitar mi página y conocer un poco más sobre mis
+                videojuegos favoritos.
+            </p>
+        </div>
+
+    </div>
+
+    </div>
+
+
+</body>
+
+</html>]
+
+
+--- zelda.html ---
+[<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Zelda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="pag_zelda">
+
+        <div class="historia_zelda">
+
+            <h1>The Legend of Zelda</h1>
+
+            <hr>
+
+            <h2>Historia</h2>
+
+            <img width="450" height="300"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDBNfWztTbCY65_O8sGwMCZyLLCnQf27gbNLAEiZA896RuDjzI1Tc1l4vM&s=10"
+                alt="La trifuerza">
+
+            <p> Según la leyenda de Hyrule, el mundo fue creado por las tres Diosas Doradas: Din, Nayru y Farore,
+                quienes dejaron la Trifuerza antes de partir. La Trifuerza está formada por tres piezas: el Poder, la
+                Sabiduría y el Valor. A lo largo de la historia, estas virtudes son representadas por tres personajes
+                principales: Ganondorf porta la Trifuerza del Poder, la princesa Zelda la Trifuerza de la Sabiduría y
+                Link la Trifuerza del Valor. El equilibrio entre estas tres fuerzas es fundamental para la paz del reino
+                de Hyrule.
+                <br>
+                <br>
+                En Skyward Sword se revela la llamada Maldición del Heraldo de la Muerte (Demise). Antes de ser
+                derrotado, el Heraldo jura que su odio renacerá eternamente para perseguir a los descendientes de la
+                diosa Hylia y al espíritu del héroe. Debido a esta maldición, a lo largo de los siglos aparecen nuevas
+                encarnaciones de Zelda, Link y Ganondorf, repitiendo una lucha que se extiende por toda la línea
+                temporal de la saga. Por esta razón, aunque cada juego cuenta una historia diferente, casi todos
+                comparten el mismo conflicto entre el Valor, la Sabiduría y el Poder.
+            </p>
+        </div>
+
+        <div class="juegos_zelda">
+
+            <h2>Algunos juegos de la franquicia</h2>
+
+            <ul>
+                <li>The Legend of Zelda</li>
+                <li>The Adventure of Link</li>
+                <li>Ocarina of Time</li>
+                <li>Majora's Mask</li>
+                <li>Twilight Princess</li>
+                <li>Breath of the Wild</li>
+                <li>Tears of the Kingdom</li>
+            </ul>
+
+        </div>
+
+        <div class="curiosidades_zelda">
+
+            <h2>Algunas curiosidades</h2>
+
+            <p>
+                El nombre "Link" significa "enlace" o "conexión" en inglés. Shigeru Miyamoto explicó que el
+                personaje fue
+                pensado como un vínculo entre el jugador y el mundo del juego. Además, en los primeros conceptos de
+                la
+                saga, Link tenía la misión de conectar distintas épocas del tiempo, por lo que el nombre terminó
+                siendo
+                muy apropiado
+            </p>
+
+            <p>
+                Una de las características más conocidas de Link es que casi nunca habla. Según los creadores de la
+                saga, esto se debe a que Link fue diseñado para representar al jugador dentro del mundo de Hyrule.
+                Al no
+                tener diálogos extensos, resulta más fácil que cada persona se identifique con él y sienta que está
+                viviendo la aventura por sí misma.
+            </p>
+
+
+        </div>
+
+        <div class="menu">
+            <ul>
+                <li class="inicio"><a href="index.html">Inicio</a></li>
+                <li class="smash"><a href="Smash.html">Super Smash Bros</a></li>
+                <li class="zelda"><a href="Zelda.html">The Legend of Zelda</a></li>
+            </ul>
+
+            <br>
+
+            <hr>
+            <p>
+                Gracias por visitar mi página y conocer un poco más sobre mis
+                videojuegos favoritos.
+            </p>
+        </div>
+
+
+    </div>
+</body>
+
+</html>]
+
+--- smash.html ---
+[<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Smash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="pag_smash">
+
+        <div class="roster">
+            <h1>Super Smash Bros</h1>
+
+            <h2>Roster de Smash 64</h2>
+            <img width="500" height="400"
+                src="https://preview.redd.it/how-would-you-order-all-the-smash-64-characters-from-most-v0-wh0ngk942ydb1.png?auto=webp&s=e2abee162259e8cfb526210145b0643d12a2ec46"
+                alt="Seleccion de personajes de Super Smash Bros">
+
+            <p>Este es el roster original de Super Smash Bros para Nintendo 64. El juego contaba con 12 personajes
+                jugables,
+                incluyendo a íconos de Nintendo como Mario, Link, Pikachu, Samus y Kirby. A pesar de tener una plantilla
+                pequeña en comparación con entregas posteriores, cada personaje poseía habilidades únicas que ayudaron a
+                convertir a Super Smash Bros. en una de las franquicias de lucha más populares de la historia de los
+                videojuegos.</p>
+        </div>
+        <div class="otros_juegos">
+            <h2> otros juegos de la granquicia:</h2>
+            <ol>
+                <li>Super Smash Bros Melee</li>
+                <li>Super Smash Bros Brawl</li>
+                <li>Super Smash Bros para Nintendo 3DS y Wii U</li>
+                <li>Super Smash Bros Ultimate</li>
+            </ol>
+        </div>
+        <div class=curiosidades_smash>
+            <h2>Algunas curiosidades:</h2>
+            <p>Super Smash Bros. fue creado por Masahiro Sakurai, quien quería hacer un juego de lucha diferente a los
+                que
+                dominaban los arcades en los años noventa. En lugar de enfocarse en combos difíciles y barras de vida,
+                imaginó un juego accesible para todos los jugadores. El proyecto comenzó como un prototipo llamado
+                Dragon
+                King: The Fighting Game, que ya incluía algunas características que hoy identifican a la saga, como las
+                batallas de hasta cuatro jugadores y el sistema de porcentaje de daño. Más tarde, Nintendo permitió que
+                el
+                juego utilizara a sus personajes más populares, dando origen a Super Smash Bros.</p>
+            <p>El éxito de Super Smash Bros. dio origen a un género conocido como platform fighter. A lo largo de los
+                años
+                han aparecido títulos inspirados en la fórmula de Smash, como Nickelodeon All-Star Brawl, MultiVersus,
+                PlayStation All-Stars Battle Royale y otros. Sin embargo, la mayoría no ha logrado igualar la
+                popularidad ni
+                la permanencia de la franquicia de Nintendo. Uno de los casos más exitosos fuera de Smash es Brawlhalla,
+                que
+                ha mantenido una comunidad activa durante años gracias a su modelo gratuito, actualizaciones constantes
+                y
+                escena competitiva.</p>
+        </div>
+        <div class="menu">
+            <ul>
+                <li class="inicio"><a href="index.html">Inicio</a></li>
+                <li class="smash"><a href="Smash.html">Super Smash Bros</a></li>
+                <li class="zelda"><a href="Zelda.html">The Legend of Zelda</a></li>
+            </ul>
+
+            <br>
+
+            <hr>
+            <p>
+                Gracias por visitar mi página y conocer un poco más sobre mis
+                videojuegos favoritos.
+            </p>
+        </div>
+
+
+    </div>
+</body>
+
+
+</html>]
+
+--- styles.css ---
+[body {
+    background-color: lightblue;
+    margin: 0 auto;
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container h1 {
+    font-family: Bahnschrift, sans-serif;
+    font-size: 30px;
+    text-align: center;
+}
+
+.container h2 {
+    font-family: Bahnschrift, sans-serif;
+    font-size: 25px;
+}
+
+.container p {
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+.container button {
+    padding: 2pt;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 8px;
+    transition: 0.3s;
+}
+
+.boton_zelda {
+    background-color: rgb(94, 186, 94);
+}
+
+.boton_smash {
+    background-color: rgb(229, 229, 217);
+}
+
+
+.menu .inicio {
+    background-color: rgb(123, 214, 247);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    max-width: 1200px;
+    border: 3px solid black;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+
+.menu li {
+
+    font-size: 20px;
+    display: inline;
+    margin-right: 50px;
+}
+
+
+.zelda {
+    background-color: lightgreen;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    max-width: 1200px;
+    border: 3px solid black;
+}
+
+.smash {
+    background-color: lightyellow;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    max-width: 1200px;
+    border: 3px solid black;
+}
+
+.boton_zelda:hover {
+    background-color: green;
+    cursor: pointer;
+}
+
+.boton_smash:hover {
+    background-color: khaki;
+    cursor: pointer;
+}
+
+.menu a:hover {
+    color: blue;
+}
+
+.menu a {
+    font-family: Bahnschrift, sans-serif;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.menu {
+    margin-top: 30px;
+}
+
+
+/* pagina smash */
+
+.pag_smash {
+min-height: 100vh;
+padding: 20px;
+background-color: lightyellow;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.pag_smash h1{
+    font-family: Bahnschrift, sans-serif;
+    font-size: 30px;
+}
+
+.pag_smash h2 {
+    font-family: Bahnschrift, sans-serif;
+    font-size: 20px;
+}
+
+ .curiosidades_smash p, .roster p{
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+.otros_juegos{
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+/* pagina zelda */
+
+.pag_zelda {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: rgb(174, 255, 174);
+}
+
+.pag_zelda h1{
+    font-family: Bahnschrift, sans-serif;
+    font-size: 30px;
+}
+
+.pag_zelda h2 {
+    font-family: Bahnschrift, sans-serif;
+    font-size: 20px;
+}
+
+.historia_zelda p, .juegos_zelda ol, .curiosidades_zelda p{
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+
+LINK VIDEO YOUTUBE: [https://youtu.be/-fK93gMHcgY?si=lEaZh5SDpCxgKvAg]
+

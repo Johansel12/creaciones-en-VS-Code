@@ -1,0 +1,173 @@
+body {
+    background-color: lightblue;
+    margin: 0 auto;
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container h1 {
+    font-family: Bahnschrift, sans-serif;
+    font-size: 30px;
+    text-align: center;
+}
+
+.container h2 {
+    font-family: Bahnschrift, sans-serif;
+    font-size: 25px;
+}
+
+.container p {
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+.container button {
+    padding: 2pt;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 8px;
+    transition: 0.3s;
+}
+
+.boton_zelda {
+    background-color: rgb(94, 186, 94);
+}
+
+.boton_smash {
+    background-color: rgb(229, 229, 217);
+}
+
+
+.menu .inicio {
+    background-color: rgb(123, 214, 247);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    max-width: 1200px;
+    border: 3px solid black;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+
+.menu li {
+
+    font-size: 20px;
+    display: inline;
+    margin-right: 50px;
+}
+
+
+.zelda {
+    background-color: lightgreen;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    max-width: 1200px;
+    border: 3px solid black;
+}
+
+.smash {
+    background-color: lightyellow;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    max-width: 1200px;
+    border: 3px solid black;
+}
+
+.boton_zelda:hover {
+    background-color: green;
+    cursor: pointer;
+}
+
+.boton_smash:hover {
+    background-color: khaki;
+    cursor: pointer;
+}
+
+.menu a:hover {
+    color: blue;
+}
+
+.menu a {
+    font-family: Bahnschrift, sans-serif;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.menu {
+    margin-top: 30px;
+}
+
+
+/* pagina smash */
+
+.pag_smash {
+min-height: 100vh;
+padding: 20px;
+background-color: lightyellow;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.pag_smash h1{
+    font-family: Bahnschrift, sans-serif;
+    font-size: 30px;
+}
+
+.pag_smash h2 {
+    font-family: Bahnschrift, sans-serif;
+    font-size: 20px;
+}
+
+ .curiosidades_smash p, .roster p{
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+.otros_juegos{
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+/* pagina zelda */
+
+.pag_zelda {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: rgb(174, 255, 174);
+}
+
+.pag_zelda h1{
+    font-family: Bahnschrift, sans-serif;
+    font-size: 30px;
+}
+
+.pag_zelda h2 {
+    font-family: Bahnschrift, sans-serif;
+    font-size: 20px;
+}
+
+.historia_zelda p, .juegos_zelda ol, .curiosidades_zelda p{
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+
+
