@@ -1,0 +1,15 @@
+{
+  "name": "api-crud-productos",
+  "version": "1.0.0",
+  "description": "API REST de productos con Express (Práctica 6 - Programación Web, ITLA)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "author": "Johansel Beltre de León",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
