@@ -1,0 +1,384 @@
+NOMBRE: [Johansel Beltre de Leon]
+MATRÍCULA: [2025-1877]
+PRÁCTICA: 5 — Consumiendo una API: Explorador de personajes
+--- index.html ---
+[<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador de personajes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1>Explorador de personajes</h1>
+
+        <!--este contenedor es para el buscador-->
+        <div class="buscador">
+            <input type="text" id="inputBusqueda" placeholder="Buscar por nombre, ej: rick">
+            <button id="btnBuscar">Buscar</button>
+        </div>
+
+        <!--aqui salen los mensajes de cargando y de error-->
+        <p id="mensaje"></p>
+
+        <!--aqui se ponen las tarjetas de los personajes desde el js-->
+        <section id="contenedor"></section>
+
+        <!--estos son los botones para cambiar de pagina-->
+        <div class="paginacion">
+            <button id="btnAnterior">Anterior</button>
+            <span id="indicador"></span>
+            <button id="btnSiguiente">Siguiente</button>
+        </div>
+    </main>
+
+    <!--con esto se conecta al archivo script.js-->
+    <script src="script.js"></script>
+</body>
+
+</html>]
+--- styles.css ---
+[* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #8de5b4;
+  margin: 0;
+  padding: 20px;
+  color: #1d1d1b;
+}
+
+/* la caja principal, el margin auto la centra */
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  background-color: rgb(223, 201, 240);
+  border: 3px solid #1d1d1b;
+  box-shadow: 8px 8px 8px #1d1d1b;
+}
+
+h1 {
+  margin: 0;
+  padding: 22px 20px;
+  background-color: rgb(135, 235, 248);
+  color: rgb(0, 0, 0);
+  font-size: 34px;
+  font-weight: 900;
+  border-bottom: 3px solid #1d1d1b;
+}
+
+/* el campo y el boton en una fila */
+.buscador {
+  display: flex;
+  gap: 10px;
+  padding: 20px 20px 0;
+}
+
+#inputBusqueda {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  border: 3px solid #000000;
+  background-color: #ffffc7;
+}
+
+#inputBusqueda:focus {
+  outline: none;
+  box-shadow: 4px 4px 5px #000000;
+}
+
+button {
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+  background-color: rgb(135, 235, 248);
+  border: 3px solid #000000;
+  cursor: pointer;
+  transition: transform 0.10s, box-shadow 0.10s;
+}
+
+/* el efecto solo funciona si el boton esta encendido */
+button:hover:not(:disabled) {
+  box-shadow: 3px 3px 0 #000000;
+  transform: translate(-1px, -1px);
+}
+
+button:active {
+  box-shadow: none;
+  transform: translate(0, 0);
+}
+
+/* cuando el js apaga el boton se ve gris */
+button:disabled {
+  background-color: #d6d6d6;
+  color: #8e8d8d;
+  cursor: not-allowed;
+}
+
+/* min-height para que la pagina no salte cuando aparece el texto */
+#mensaje {
+  min-height: 24px;
+  margin: 16px 20px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+#mensaje.error {
+  color: #d62839;
+}
+
+/* la cuadricula: mete tantas columnas como quepan, cada una de minimo 200px */
+#contenedor {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.tarjeta {
+  background-color: #ffffc7;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0 #000000;
+}
+
+/* la foto ocupa todo el ancho, queda cuadrada y no se deforma */
+.tarjeta img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-bottom: 3px solid #000000;
+}
+
+.tarjeta .info {
+  padding: 12px 14px 16px;
+}
+
+.tarjeta h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.tarjeta p {
+  margin: 4px 0;
+  font-size: 16px;
+}
+
+/* el estado lleva un puntito de color al lado */
+.estado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.estado::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  background-color: #b5b5b5;
+}
+
+.estado.alive::before {
+  background-color: #3ddc84;
+}
+
+.estado.dead::before {
+  background-color: #ff5c6c;
+}
+
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 30px 20px;
+}
+
+#indicador {
+  min-width: 130px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* en celulares el boton buscar va debajo del campo */
+@media (max-width: 480px) {
+  .buscador {
+    flex-direction: column;
+  }
+}]
+--- script.js ---
+[// la direccion de la api, la guardo aqui para no repetirla
+const API_URL = "https://rickandmortyapi.com/api/character";
+
+const contenedor = document.getElementById("contenedor");
+const mensaje = document.getElementById("mensaje");
+const inputBusqueda = document.getElementById("inputBusqueda");
+const btnBuscar = document.getElementById("btnBuscar");
+const btnAnterior = document.getElementById("btnAnterior");
+const btnSiguiente = document.getElementById("btnSiguiente");
+const indicador = document.getElementById("indicador");
+
+// let porque estos valores van cambiando cuando me muevo entre paginas
+let paginaActual = 1;
+let urlAnterior = null;
+let urlSiguiente = null;
+
+// escribe un mensaje en la pagina, si es error le pongo la clase que lo pinta de rojo
+function mostrarMensaje(texto, esError) {
+  mensaje.textContent = texto;
+
+  if (esError) {
+    mensaje.classList.add("error");
+  } else {
+    mensaje.classList.remove("error");
+  }
+}
+
+// fabrica la tarjeta de un personaje y la devuelve (todavia no la pone en la pagina)
+function crearTarjeta(personaje) {
+  const tarjeta = document.createElement("article");
+  tarjeta.classList.add("tarjeta");
+
+  const imagen = document.createElement("img");
+  imagen.src = personaje.image;
+  imagen.alt = personaje.name;
+
+  // en este div va el texto, asi le puedo dar espacio sin afectar la foto
+  const info = document.createElement("div");
+  info.classList.add("info");
+
+  const nombre = document.createElement("h2");
+  nombre.textContent = personaje.name;
+
+  // le pongo una clase segun el estado (alive, dead o unknown) para el color del puntito
+  const estado = document.createElement("p");
+  estado.classList.add("estado");
+  estado.classList.add(personaje.status.toLowerCase());
+  estado.textContent = personaje.status;
+
+  const especie = document.createElement("p");
+  especie.textContent = "Especie: " + personaje.species;
+
+  info.appendChild(nombre);
+  info.appendChild(estado);
+  info.appendChild(especie);
+
+  tarjeta.appendChild(imagen);
+  tarjeta.appendChild(info);
+
+  return tarjeta;
+}
+
+// borra las tarjetas viejas y pone una tarjeta por cada personaje
+function dibujarTarjetas(personajes) {
+  contenedor.innerHTML = "";
+
+  personajes.forEach(function (personaje) {
+    const tarjeta = crearTarjeta(personaje);
+    contenedor.appendChild(tarjeta);
+  });
+}
+
+// guarda a donde llevan los botones y los apaga si no hay pagina
+function actualizarPaginacion(info) {
+  urlAnterior = info.prev;
+  urlSiguiente = info.next;
+  btnAnterior.disabled = urlAnterior === null;
+  btnSiguiente.disabled = urlSiguiente === null;
+  indicador.textContent = "Página " + paginaActual + " de " + info.pages;
+}
+
+// apaga los botones mientras carga o cuando hay un error
+function desactivarPaginacion() {
+  urlAnterior = null;
+  urlSiguiente = null;
+  btnAnterior.disabled = true;
+  btnSiguiente.disabled = true;
+  indicador.textContent = "";
+}
+
+// pide los personajes a la api y segun lo que responda dibuja o muestra un error
+async function cargarPersonajes(url) {
+  mostrarMensaje("Cargando...", false);
+  contenedor.innerHTML = "";
+  desactivarPaginacion();
+
+  try {
+    const respuesta = await fetch(url);
+
+    // 404 significa que la busqueda no encontro a nadie
+    if (respuesta.status === 404) {
+      mostrarMensaje("No se encontraron personajes", true);
+      return;
+    }
+
+    // si no salio bien por otra razon, salto al catch
+    if (!respuesta.ok) {
+      throw new Error("Error del servidor: " + respuesta.status);
+    }
+
+    const datos = await respuesta.json();
+    mostrarMensaje("", false);
+    dibujarTarjetas(datos.results);
+    actualizarPaginacion(datos.info);
+  } catch (error) {
+    mostrarMensaje("No se pudo cargar la información. Revisa tu conexión e inténtalo de nuevo.", true);
+  }
+}
+
+// busca por nombre, si el campo esta vacio vuelve a mostrar todos
+function buscarPersonajes() {
+  const texto = inputBusqueda.value.trim();
+  paginaActual = 1;
+
+  if (texto === "") {
+    cargarPersonajes(API_URL);
+  } else {
+    cargarPersonajes(API_URL + "/?name=" + texto);
+  }
+}
+
+// va a la pagina anterior usando la direccion que me dio la api
+function irAnterior() {
+  if (urlAnterior !== null) {
+    paginaActual = paginaActual - 1;
+    cargarPersonajes(urlAnterior);
+  }
+}
+
+// va a la pagina siguiente, la direccion ya trae la busqueda si habia una
+function irSiguiente() {
+  if (urlSiguiente !== null) {
+    paginaActual = paginaActual + 1;
+    cargarPersonajes(urlSiguiente);
+  }
+}
+
+btnBuscar.addEventListener("click", buscarPersonajes);
+btnAnterior.addEventListener("click", irAnterior);
+btnSiguiente.addEventListener("click", irSiguiente);
+
+// si presiono enter en el campo, busca igual que el boton
+inputBusqueda.addEventListener("keydown", function (evento) {
+  if (evento.key === "Enter") {
+    buscarPersonajes();
+  }
+});
+
+// al abrir la pagina cargo los primeros personajes
+cargarPersonajes(API_URL);]
+LINK VIDEO YOUTUBE: [https://youtu.be/fW1ap4BDE8Y?si=AjIiTv6pAKBOTTTe]

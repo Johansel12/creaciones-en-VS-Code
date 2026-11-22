@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador de personajes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1>Explorador de personajes</h1>
+
+        <!--este contenedor es para el buscador-->
+        <div class="buscador">
+            <input type="text" id="inputBusqueda" placeholder="Buscar por nombre, ej: rick">
+            <button id="btnBuscar">Buscar</button>
+        </div>
+
+        <!--aqui salen los mensajes de cargando y de error-->
+        <p id="mensaje"></p>
+
+        <!--aqui se ponen las tarjetas de los personajes desde el js-->
+        <section id="contenedor"></section>
+
+        <!--estos son los botones para cambiar de pagina-->
+        <div class="paginacion">
+            <button id="btnAnterior">Anterior</button>
+            <span id="indicador"></span>
+            <button id="btnSiguiente">Siguiente</button>
+        </div>
+    </main>
+
+    <!--con esto se conecta al archivo script.js-->
+    <script src="script.js"></script>
+</body>
+
+</html>

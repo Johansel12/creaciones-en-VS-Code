@@ -1,85 +1,105 @@
-*{
+/* reinicio: quita los espacios por defecto y hace que el padding no agrande los elementos */
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body{
-    background-color: #d14c4c;
+/* fondo azul claro de toda la página (combina con el azul del header) */
+body {
+    background-color: #b2cef3;
     font-family: Arial, Helvetica, sans-serif;
     color: #333;
 }
 
-header{
+header {
     background-color: #1e3a8a;
     color: white;
     text-align: center;
     padding: 20px;
 }
 
-header h1{
+header h1 {
     margin-bottom: 15px;
 }
 
-nav ul{
+/* el menú pasa de lista vertical a fila horizontal */
+nav ul {
     list-style: none;
 }
 
-nav ul li{
+nav ul li {
     display: inline-block;
     margin: 0 15px;
 }
 
-nav ul li a{
+nav ul li a {
     text-decoration: none;
     color: white;
     font-weight: bold;
     transition: 0.3s;
 }
 
-nav ul li a:hover{
+nav ul li a:hover {
     color: gold;
 }
 
-section{
+/* ocupa el 90% del ancho (máximo 1200px) y el margin auto la centra */
+section {
     width: 90%;
     max-width: 1200px;
     margin: 30px auto;
     padding: 20px;
 }
 
-section h2{
+section h2 {
     text-align: center;
     color: #1e3a8a;
     margin-bottom: 20px;
 }
 
-.perfil{
+.perfil {
     text-align: center;
 }
 
-.perfil p{
+.perfil p {
     max-width: 800px;
     margin: 15px auto;
 }
 
-#sobre-mi{
+/* contador de me gusta: inline-block para que el fondo cubra solo el texto, con forma de píldora */
+.likes {
+    display: inline-block;
+    background-color: #478ae2;
+    color: #fdfeff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+#sobre-mi {
     text-align: center;
 }
 
-#sobre-mi img{
+#sobre-mi img {
     max-width: 280px;
     width: 100%;
     border-radius: 10px;
     margin: 15px 0;
 }
 
-.habilidades{
+/* esconde el texto extra del "Leer más" (JavaScript le agrega y quita esta clase) */
+.oculto {
+    display: none;
+}
+
+/* habilidades con flexbox: en fila, centradas y con salto de línea si no caben */
+.habilidades {
     display: flex;
     justify-content: center;
 }
 
-.habilidades ul{
+.habilidades ul {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
@@ -87,40 +107,44 @@ section h2{
     justify-content: center;
 }
 
-.habilidades li{
+.habilidades li {
     background-color: #2563eb;
     color: white;
     padding: 10px 20px;
     border-radius: 20px;
 }
 
-.galeria{
+/* galerías con grid: 2 columnas iguales */
+.galeria {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
 
-.imagen{
+.imagen {
     background-color: white;
     padding: 15px;
     border-radius: 10px;
     text-align: center;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-.imagen h3{
+.imagen h3 {
     margin-bottom: 10px;
 }
 
-.imagen img{
+/* altura fija y object-fit cover para que todas las fotos queden iguales sin deformarse */
+.imagen img {
     width: 100%;
     height: 560px;
     object-fit: cover;
     border-radius: 10px;
 }
 
-button{
+/* afecta a todos los botones (me gusta, leer más, volver al inicio y modo oscuro) */
+button {
     display: block;
+    font-family: Arial, Helvetica, sans-serif;
     margin: 30px auto;
     padding: 12px 25px;
     background-color: #1e3a8a;
@@ -132,27 +156,84 @@ button{
     transition: 0.3s;
 }
 
-button:hover{
+button:hover {
     background-color: #2563eb;
 }
 
-@media(max-width: 768px){
+/* botón de modo oscuro: turquesa para que no se camufle con el azul del header */
+#boton_modo {
+    background-color: rgb(39, 167, 165);
+    color: #000000;
+    font-weight: bold;
+}
 
-    .galeria{
+#boton_modo:hover {
+    background-color: #237988;
+}
+
+/* pantallas de 768px o menos: una columna, fotos más bajas y menú apilado */
+@media (max-width: 768px) {
+
+    .galeria {
         grid-template-columns: 1fr;
     }
 
-    .habilidades ul{
+    .habilidades ul {
         justify-content: center;
     }
 
-    .imagen img{
+    .imagen img {
         width: 100%;
         height: 220px;
     }
 
-    nav ul li{
+    nav ul li {
         display: block;
         margin: 8px 0;
     }
+}
+
+/* modo oscuro: solo se aplica cuando el body tiene la clase modo-oscuro,
+   que JavaScript agrega y quita con classList.toggle.
+   al ser más específicas que las reglas normales, ganan sin usar !important */
+body.modo-oscuro {
+    background-color: #121212;
+    color: #f0f0f0;
+}
+
+body.modo-oscuro header {
+    background-color: #0f172a;
+}
+
+body.modo-oscuro section {
+    color: #f0f0f0;
+}
+
+body.modo-oscuro section h2 {
+    color: #93c5fd;
+}
+
+/* el contador de me gusta usa un azul oscuro para que no brille sobre el fondo oscuro */
+body.modo-oscuro .likes {
+    background-color: #102a4b;
+    color: #fdfeff;
+}
+
+/* botones turquesa con texto negro para que se lean bien en modo oscuro */
+body.modo-oscuro button {
+    background-color: rgb(39, 167, 165);
+    color: #000000;
+}
+
+body.modo-oscuro button:hover {
+    background-color: #237988;
+}
+
+body.modo-oscuro .imagen {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+}
+
+body.modo-oscuro .habilidades li {
+    background-color: #1d4ed8;
 }

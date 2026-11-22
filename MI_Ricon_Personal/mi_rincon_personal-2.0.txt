@@ -1,0 +1,462 @@
+NOMBRE: [Johansel Beltre de Leon]
+MATRÍCULA: [2025-1877]
+PRÁCTICA: 3 — Mi Rincón Personal, ahora interactivo
+--- index.html ---
+[<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Mi Rincón Personal</title>
+</head>
+
+<body>
+
+    <!-- encabezado con el título, el menú y el botón de modo oscuro -->
+    <header id="inicio">
+        <h1>Mi Salón de la Fama</h1>
+
+        <!-- los href con # llevan a la sección que tenga ese id -->
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre Mí</a></li>
+                <li><a href="#galeria">Galería de Fotos</a></li>
+                <li><a href="#galeria-anime">Anime Favs</a></li>
+                <button id="boton_modo">modo oscuro</button>
+            </ul>
+        </nav>
+
+        <!-- este id debe ser igual al que usa getElementById en script.js -->
+
+    </header>
+
+    <section class="perfil">
+        <h2>Hola, soy Johansel</h2>
+
+        <p>
+            Me apasiona la tecnología, la programación y aprender nuevas herramientas para crear soluciones útiles e
+            innovadoras. En esta página encontrarás una galería de algunas fotos que he tomado y de mis animes
+            favoritos.
+        </p>
+
+        <button id="btn_like">Me gusta</button>
+        <p class="likes"><span id="contador_likes">0</span> me gusta</p>
+
+    </section>
+
+    <section id="sobre-mi">
+        <h2>Sobre Mí</h2>
+
+        <img src="Imagenes/paisaje/yo_playa.jpeg" alt="Foto de Johansel en la playa" class="foto-perfil">
+
+        <!-- este párrafo será el del "Leer más / Leer menos" -->
+        <p>
+            Mi nombre es Johansel Beltré y actualmente estudio Desarrollo de Software.
+            <span id="texto_extra" class="oculto">
+                Me gusta mucho lo que hago; actualmente he trabajado con redes, bases de datos y desarrollo web. Mi
+                objetivo es seguir fortaleciendo mis
+                habilidades, mejorar mi nivel de inglés y crear un videojuego en un futuro no muy lejano. Me gusta tomar
+                fotos, ver anime, ir al gimnasio, escuchar música y dibujar.
+                
+            </span>
+        </p>
+
+        <button id="btn_leer">Leer más</button>
+
+    </section>
+
+    <section>
+        <h2>Mis Habilidades</h2>
+
+        <div class="habilidades">
+            <ul>
+                <li>C++</li>
+                <li>C#</li>
+                <li>PostgreSQL</li>
+                <li>HTML y CSS básico</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <h2>Galería de Fotos</h2>
+
+        <!-- cada tarjeta repite la misma estructura, así un solo estilo sirve para todas -->
+        <div class="galeria">
+
+            <div class="imagen">
+                <h3>Foto del atardecer en una playa</h3>
+                <img src="Imagenes/paisaje/arena_playa.jpeg">
+            </div>
+
+            <div class="imagen">
+                <h3>Foto del amanecer</h3>
+                <img src="Imagenes/paisaje/amanecer_p.jpeg">
+            </div>
+
+            <div class="imagen">
+                <h3>Foto del atardecer</h3>
+                <img src="Imagenes/paisaje/Foto_barco.jpeg">
+            </div>
+
+            <div class="imagen">
+                <h3>Foto del Hollow Knight</h3>
+                <img src="Imagenes/paisaje/hollow.jpeg">
+            </div>
+
+            <div class="imagen">
+                <h3>Foto de la luna</h3>
+                <img src="Imagenes/paisaje/la_luna.jpeg">
+            </div>
+
+            <div class="imagen">
+                <h3>Foto del anochecer en una playa</h3>
+                <img src="Imagenes/paisaje/atardecer_playa.jpeg">
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria-anime">
+        <h2>Galería de Anime</h2>
+
+        <div class="galeria">
+
+            <div class="imagen">
+                <h3>One Piece</h3>
+                <img src="Imagenes/Anime/one_piece.jpeg">
+            </div>
+
+            <div class="imagen">
+                <h3>Black Clover</h3>
+                <img src="Imagenes/Anime/black_clover.jpeg">
+            </div>
+
+            <div class="imagen">
+                <h3>Demon Slayer</h3>
+                <img src="Imagenes/Anime/demon_slayer.jpeg">
+            </div>
+
+            <div class="imagen">
+                <h3>My Hero Academia</h3>
+                <img src="Imagenes/Anime/my_hero.jpeg">
+            </div>
+
+            <div class="imagen">
+                <h3>Hunter x Hunter</h3>
+                <img src="Imagenes/Anime/hxh.jpeg">
+            </div>
+
+            <div class="imagen">
+                <h3>Mob Psycho 100</h3>
+                <img src="Imagenes/Anime/mob.jpeg">
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <button onclick="location.href='#inicio'">Volver al Inicio</button>
+    </section>
+
+    <!-- el script va al final para que los elementos ya existan cuando se ejecute -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>]
+
+--- styles.css ---
+[/* reinicio: quita los espacios por defecto y hace que el padding no agrande los elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* fondo azul claro de toda la página (combina con el azul del header) */
+body {
+    background-color: #b2cef3;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+}
+
+header {
+    background-color: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin-bottom: 15px;
+}
+
+/* el menú pasa de lista vertical a fila horizontal */
+nav ul {
+    list-style: none;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: gold;
+}
+
+/* ocupa el 90% del ancho (máximo 1200px) y el margin auto la centra */
+section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+section h2 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+.perfil {
+    text-align: center;
+}
+
+.perfil p {
+    max-width: 800px;
+    margin: 15px auto;
+}
+
+/* contador de me gusta: inline-block para que el fondo cubra solo el texto, con forma de píldora */
+.likes {
+    display: inline-block;
+    background-color: #478ae2;
+    color: #fdfeff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+#sobre-mi {
+    text-align: center;
+}
+
+#sobre-mi img {
+    max-width: 280px;
+    width: 100%;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+/* esconde el texto extra del "Leer más" (JavaScript le agrega y quita esta clase) */
+.oculto {
+    display: none;
+}
+
+/* habilidades con flexbox: en fila, centradas y con salto de línea si no caben */
+.habilidades {
+    display: flex;
+    justify-content: center;
+}
+
+.habilidades ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    justify-content: center;
+}
+
+.habilidades li {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+/* galerías con grid: 2 columnas iguales */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.imagen {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.imagen h3 {
+    margin-bottom: 10px;
+}
+
+/* altura fija y object-fit cover para que todas las fotos queden iguales sin deformarse */
+.imagen img {
+    width: 100%;
+    height: 560px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* afecta a todos los botones (me gusta, leer más, volver al inicio y modo oscuro) */
+button {
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 30px auto;
+    padding: 12px 25px;
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #2563eb;
+}
+
+/* botón de modo oscuro: turquesa para que no se camufle con el azul del header */
+#boton_modo {
+    background-color: rgb(39, 167, 165);
+    color: #000000;
+    font-weight: bold;
+}
+
+#boton_modo:hover {
+    background-color: #237988;
+}
+
+/* pantallas de 768px o menos: una columna, fotos más bajas y menú apilado */
+@media (max-width: 768px) {
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .habilidades ul {
+        justify-content: center;
+    }
+
+    .imagen img {
+        width: 100%;
+        height: 220px;
+    }
+
+    nav ul li {
+        display: block;
+        margin: 8px 0;
+    }
+}
+
+/* modo oscuro: solo se aplica cuando el body tiene la clase modo-oscuro,
+   que JavaScript agrega y quita con classList.toggle.
+   al ser más específicas que las reglas normales, ganan sin usar !important */
+body.modo-oscuro {
+    background-color: #121212;
+    color: #f0f0f0;
+}
+
+body.modo-oscuro header {
+    background-color: #0f172a;
+}
+
+body.modo-oscuro section {
+    color: #f0f0f0;
+}
+
+body.modo-oscuro section h2 {
+    color: #93c5fd;
+}
+
+/* el contador de me gusta usa un azul oscuro para que no brille sobre el fondo oscuro */
+body.modo-oscuro .likes {
+    background-color: #102a4b;
+    color: #fdfeff;
+}
+
+/* botones turquesa con texto negro para que se lean bien en modo oscuro */
+body.modo-oscuro button {
+    background-color: rgb(39, 167, 165);
+    color: #000000;
+}
+
+body.modo-oscuro button:hover {
+    background-color: #237988;
+}
+
+body.modo-oscuro .imagen {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+}
+
+body.modo-oscuro .habilidades li {
+    background-color: #1d4ed8;
+}]
+
+--- script.js ---
+[// variables que voy a usar
+const btnModo = document.getElementById("boton_modo");
+const body = document.querySelector("body");
+ 
+const btnLike = document.getElementById("btn_like");
+const textoLikes = document.getElementById("contador_likes");
+ 
+const btnLeer = document.getElementById("btn_leer");
+const textoExtra = document.getElementById("texto_extra");
+ 
+// let porque el número de likes va a cambiar con cada click
+let likes = 0;
+ 
+ 
+// funciones
+ 
+// agrega o quita la clase modo-oscuro del body y cambia el texto del botón
+function cambiarModo() {
+    body.classList.toggle("modo-oscuro");
+ 
+    if (body.classList.contains("modo-oscuro")) {
+        btnModo.textContent = "Modo claro";
+    } else {
+        btnModo.textContent = "Modo oscuro";
+    }
+}
+ 
+// suma 1 al contador y muestra el nuevo valor en la página
+function sumarLike() {
+    likes = likes + 1;
+    textoLikes.textContent = likes;
+}
+ 
+// muestra u oculta el texto extra y cambia el texto del botón
+function alternarTexto() {
+    textoExtra.classList.toggle("oculto");
+ 
+    if (textoExtra.classList.contains("oculto")) {
+        btnLeer.textContent = "Leer más";
+    } else {
+        btnLeer.textContent = "Leer menos";
+    }
+}
+ 
+ 
+// eventos que con cada botón ejecuta su función al hacer click
+btnModo.addEventListener("click", cambiarModo);
+btnLike.addEventListener("click", sumarLike);
+btnLeer.addEventListener("click", alternarTexto);]
+
+LINK VIDEO YOUTUBE: [https://youtu.be/1upuFm7Wq3U?si=1g1uzi_ggT8CqmNX]

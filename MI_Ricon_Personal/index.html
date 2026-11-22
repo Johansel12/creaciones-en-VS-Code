@@ -10,17 +10,23 @@
 
 <body>
 
+    <!-- encabezado con el título, el menú y el botón de modo oscuro -->
     <header id="inicio">
         <h1>Mi Salón de la Fama</h1>
 
+        <!-- los href con # llevan a la sección que tenga ese id -->
         <nav>
             <ul>
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#sobre-mi">Sobre Mí</a></li>
                 <li><a href="#galeria">Galería de Fotos</a></li>
                 <li><a href="#galeria-anime">Anime Favs</a></li>
+                <button id="boton_modo">modo oscuro</button>
             </ul>
         </nav>
+
+        <!-- este id debe ser igual al que usa getElementById en script.js -->
+
     </header>
 
     <section class="perfil">
@@ -28,8 +34,13 @@
 
         <p>
             Me apasiona la tecnología, la programación y aprender nuevas herramientas para crear soluciones útiles e
-            innovadoras. En esta página encontrarás una galería de algunas fotos que he tomado y de mis animes favoritos.
+            innovadoras. En esta página encontrarás una galería de algunas fotos que he tomado y de mis animes
+            favoritos.
         </p>
+
+        <button id="btn_like">Me gusta</button>
+        <p class="likes"><span id="contador_likes">0</span> me gusta</p>
+
     </section>
 
     <section id="sobre-mi">
@@ -37,12 +48,20 @@
 
         <img src="Imagenes/paisaje/yo_playa.jpeg" alt="Foto de Johansel en la playa" class="foto-perfil">
 
+        <!-- este párrafo será el del "Leer más / Leer menos" -->
         <p>
-            Mi nombre es Johansel Beltré y actualmente estudio Desarrollo de Software. Me gusta mucho lo que hago;
-            actualmente he trabajado con redes, bases de datos y desarrollo web. Mi objetivo es seguir fortaleciendo mis
-            habilidades, mejorar mi nivel de inglés y crear un videojuego en un futuro no muy lejano. Me gusta tomar
-            fotos, ver anime, ir al gimnasio, escuchar música y dibujar.
+            Mi nombre es Johansel Beltré y actualmente estudio Desarrollo de Software.
+            <span id="texto_extra" class="oculto">
+                Me gusta mucho lo que hago; actualmente he trabajado con redes, bases de datos y desarrollo web. Mi
+                objetivo es seguir fortaleciendo mis
+                habilidades, mejorar mi nivel de inglés y crear un videojuego en un futuro no muy lejano. Me gusta tomar
+                fotos, ver anime, ir al gimnasio, escuchar música y dibujar.
+                
+            </span>
         </p>
+
+        <button id="btn_leer">Leer más</button>
+
     </section>
 
     <section>
@@ -61,6 +80,7 @@
     <section id="galeria">
         <h2>Galería de Fotos</h2>
 
+        <!-- cada tarjeta repite la misma estructura, así un solo estilo sirve para todas -->
         <div class="galeria">
 
             <div class="imagen">
@@ -80,7 +100,7 @@
 
             <div class="imagen">
                 <h3>Foto del Hollow Knight</h3>
-               <img src="Imagenes/paisaje/hollow.jpeg">
+                <img src="Imagenes/paisaje/hollow.jpeg">
             </div>
 
             <div class="imagen">
@@ -133,8 +153,11 @@
     </section>
 
     <section>
-        <button onclick="location.href='#inicio'">Volver al Incio</button>
+        <button onclick="location.href='#inicio'">Volver al Inicio</button>
     </section>
+
+    <!-- el script va al final para que los elementos ya existan cuando se ejecute -->
+    <script src="script.js"></script>
 
 </body>
 

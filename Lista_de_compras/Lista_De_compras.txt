@@ -1,0 +1,261 @@
+NOMBRE: [Johansel Beltre de Leon]
+MATRÍCULA: [2025-1877]
+PRÁCTICA: 4 — Lista de la compra
+--- index.html ---
+[<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de compras</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1>Lista de compras</h1>
+
+        <!--este contenedor es para el formulario-->
+        <div class="formulario">
+            <input type="text" id="inputProducto" placeholder="Agregar artículo...">
+            <button id="btnAgregar">Agregar</button>
+        </div>
+
+        <!--este es el botón de ordenar-->
+        <button id="btnOrdenar">Ordenar A-Z</button>
+
+        <!--esta es la lista de los productos-->
+        <ul id="listaProductos"></ul>
+    </main>
+
+    <!--con esto se conecta al archivo script.js-->
+    <script src="script.js"></script>
+</body>
+
+</html>]
+--- styles.css ---
+[* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #8de5b4;
+  margin: 0;
+  padding: 20px;
+  color: #1d1d1b;
+}
+
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background-color: rgb(223, 201, 240);
+  border: 3px solid #1d1d1b;
+  box-shadow: 8px 8px 8px #1d1d1b;
+}
+
+h1 {
+  margin: 0;
+  padding: 22px 20px;
+  background-color:rgb(135, 235, 248);
+  color: rgb(0, 0, 0);
+  font-size: 34px;
+  font-weight: 900;
+  text-align: left;
+  border-bottom: 3px solid #1d1d1b;
+}
+
+.formulario {
+  display: flex;
+  gap: 10px;
+  padding: 20px 20px 12px;
+}
+
+#inputProducto {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  border: 3px solid #000000;
+  background-color: #ffffc7;
+}
+
+#inputProducto:focus {
+  outline: none;
+  background-color:  #ffffc7;
+  box-shadow: 4px 4px 5px #000000;
+}
+
+button {
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+  background-color: rgb(135, 235, 248);
+  border: 3px solid #000000;
+  cursor: pointer;
+  transition: transform 0.10s, box-shadow 0.10s;
+}
+
+button:hover {
+  box-shadow: 3px 3px 0 #000000;
+  transform: translate(-1px, -1px);
+}
+
+button:active {
+  box-shadow: none;
+  transform: translate(0, 0);
+}
+
+#btnOrdenar {
+  display: block;
+  margin: 0 20px 20px;
+  width: calc(100% - 40px);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 3px solid #000000;
+}
+
+#listaProductos li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  font-size: 18px;
+  border-bottom: 2px dashed #000000;
+}
+
+#listaProductos li:last-child {
+  border-bottom: none;
+}
+
+#listaProductos input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: #8dffc2;
+  cursor: pointer;
+}
+
+.btn-eliminar {
+  margin-left: auto;
+  padding: 6px 10px;
+  font-size: 14px;
+  background-color: #ffb3c1;
+}
+
+.completado span {
+  text-decoration: line-through;
+  color: #8e8d8d;
+}]
+--- script.js ---
+[// aqui guardo los productos, cada uno con su nombre y si ya está completado
+let productos = [];
+
+// me dice en qué orden toca ordenar (true = a-z, false = z-a)
+let ordenAscendente = true;
+
+const listaProductos = document.getElementById("listaProductos");
+const inputProducto = document.getElementById("inputProducto");
+const btnAgregar = document.getElementById("btnAgregar");
+const btnOrdenar = document.getElementById("btnOrdenar");
+
+// dibuja la lista en la pagina, la llamo cada vez que cambia el arreglo
+function renderLista() {
+  listaProductos.innerHTML = "";
+
+  productos.forEach(function (producto) {
+    const li = document.createElement("li");
+
+    // si el producto está completado, le pongo la clase que lo tacha
+    if (producto.completado) {
+      li.classList.add("completado");
+    }
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = producto.completado;
+
+    // al marcar la casilla guardo el cambio y redibujo
+    checkbox.addEventListener("change", function () {
+      producto.completado = checkbox.checked;
+      renderLista();
+    });
+
+    const texto = document.createElement("span");
+    texto.textContent = producto.nombre;
+
+    // el boton elimina este producto en especifico
+    const btnEliminar = document.createElement("button");
+    btnEliminar.textContent = "Eliminar";
+    btnEliminar.classList.add("btn-eliminar");
+    btnEliminar.addEventListener("click", function () {
+      eliminarProducto(producto);
+    });
+
+    li.appendChild(checkbox);
+    li.appendChild(texto);
+    li.appendChild(btnEliminar);
+    listaProductos.appendChild(li);
+  });
+}
+
+// agrega un producto nuevo, sin permitir vacios
+function agregarProducto() {
+  const texto = inputProducto.value.trim();
+
+  if (texto === "") {
+    inputProducto.focus();
+    return;
+  }
+
+  productos.push({ nombre: texto, completado: false });
+  inputProducto.value = "";
+  inputProducto.focus();
+  renderLista();
+}
+
+// deja en el arreglo todos los productos menos el que quiero eliminar
+function eliminarProducto(productoAEliminar) {
+  productos = productos.filter(function (producto) {
+    return producto !== productoAEliminar;
+  });
+  renderLista();
+}
+
+// ordena a-z o z-a, cada clic cambia al contrario
+function ordenarProductos() {
+  if (ordenAscendente) {
+    productos.sort(function (a, b) {
+      return a.nombre.localeCompare(b.nombre);
+    });
+    btnOrdenar.textContent = "Ordenar Z-A";
+  } else {
+    productos.sort(function (a, b) {
+      return b.nombre.localeCompare(a.nombre);
+    });
+    btnOrdenar.textContent = "Ordenar A-Z";
+  }
+
+  ordenAscendente = !ordenAscendente;
+  renderLista();
+}
+
+btnAgregar.addEventListener("click", agregarProducto);
+btnOrdenar.addEventListener("click", ordenarProductos);
+
+// si presiono enter en el campo, agrega igual que el boton
+inputProducto.addEventListener("keydown", function (evento) {
+  if (evento.key === "Enter") {
+    agregarProducto();
+  }
+});
+
+renderLista();]
+LINK VIDEO YOUTUBE: [https://youtu.be/dxkN1VeP3DM?si=NQ2EmRUxuERSsFSJ]
