@@ -17,7 +17,6 @@ const productoSchema = new mongoose.Schema({
         required: [true, 'El precio es obligatorio'],
         min: [0, 'El precio no puede ser negativo']
     },
-    // Reto opcional: fecha de creación con valor por defecto
     creadoEn: {
         type: Date,
         default: Date.now
