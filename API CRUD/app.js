@@ -65,7 +65,7 @@ function validarProducto(nombre, descripcion, precio) {
 
 // POST - Crear un nuevo producto
 app.post('/productos', (req, res) => {
-    // 1. Tomamos los datos que vienen en el cuerpo de la petición
+    // Tomamos los datos que vienen en el cuerpo de la petición
     const { nombre, descripcion, precio } = req.body
 
     // Validamos los datos; si hay error respondemos 400 (Bad Request)

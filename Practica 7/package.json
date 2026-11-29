@@ -1,0 +1,17 @@
+{
+  "name": "api-crud-productos",
+  "version": "1.0.0",
+  "description": "API REST de productos con Express y MongoDB (Práctica 7 - Programación Web, ITLA)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "author": "Johansel Beltre de León",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "mongoose": "^9.13.1"
+  }
+}
