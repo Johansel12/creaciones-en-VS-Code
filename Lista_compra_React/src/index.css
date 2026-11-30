@@ -117,7 +117,7 @@ ul {
   text-decoration: line-through;
   color: #8e8d8d;
 }
-/* lo nuevo para esta asignacion: contador de pendientes y mensaje de lista vacia */
+/* esto es lo nuevo de esta asignacion: el contador de pendientes y el mensaje de lista vacia */
 .contador {
   margin: 0 20px 16px;
   padding: 8px 12px;

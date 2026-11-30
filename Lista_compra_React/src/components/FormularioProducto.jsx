@@ -1,13 +1,15 @@
-// formulario para agregar productos, guarda lo que se escribe en el input
-// y le avisa a App con la funcion onAgregar que recibe por props
+// el formulario para agregar productos, guarda lo que voy escribiendo en el input
+// y le avisa a App con la funcion onAgregar que le llega por props
 import { useState } from 'react'
 
 function FormularioProducto({ onAgregar }) {
+  // lo que esta escrito en el campo
   const [texto, setTexto] = useState('')
 
   // agrega un producto nuevo, sin permitir vacios
-  // se ejecuta con el botón o al presionar enter (submit del formulario)
+  // funciona con el botón y con enter porque los dos envian el formulario
   function manejarEnvio(evento) {
+    // esto evita que la pagina se recargue al enviar el formulario
     evento.preventDefault()
     const nombre = texto.trim()
 
@@ -16,12 +18,14 @@ function FormularioProducto({ onAgregar }) {
     }
 
     onAgregar(nombre)
+    // limpio el campo despues de agregar
     setTexto('')
   }
 
   return (
     <form className="formulario" onSubmit={manejarEnvio}>
       <input
+        // cada vez que escribo algo se guarda en texto
         type="text"
         id="inputProducto"
         placeholder="Agregar artículo..."

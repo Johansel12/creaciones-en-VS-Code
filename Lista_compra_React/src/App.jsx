@@ -1,11 +1,12 @@
-// componente principal: aqui guardo los productos y se los paso a los otros componentes por props
+// este es el componente principal, aqui guardo los productos y se los paso a los otros componentes
 import { useState, useEffect } from 'react'
 import FormularioProducto from './components/FormularioProducto.jsx'
 import ListaProductos from './components/ListaProductos.jsx'
 
+// el nombre con el que guardo la lista en localStorage, lo dejo aqui para no repetirlo
 const CLAVE_STORAGE = 'listaCompras'
 
-// lee los productos guardados en localStorage, si no hay nada empieza vacia
+// busca la lista guardada en localStorage, si no hay nada o esta dañada empieza vacia
 function cargarProductos() {
   try {
     const guardados = localStorage.getItem(CLAVE_STORAGE)
@@ -22,17 +23,17 @@ function App() {
   // me dice en qué orden toca ordenar (true = a-z, false = z-a)
   const [ordenAscendente, setOrdenAscendente] = useState(true)
 
-  // cada vez que cambian los productos los guardo en localStorage
+  // cada vez que cambian los productos los guardo en localStorage para que no se pierdan al recargar
   useEffect(() => {
     localStorage.setItem(CLAVE_STORAGE, JSON.stringify(productos))
   }, [productos])
 
-  // agrega un producto nuevo (el formulario ya revisó que no esté vacio)
+  // agrega un producto nuevo al final de la lista (el formulario ya reviso que no este vacio)
   function agregarProducto(nombre) {
     setProductos([...productos, { id: Date.now(), nombre: nombre, completado: false }])
   }
 
-  // al marcar la casilla cambio el completado de ese producto
+  // le cambia el completado solo al producto que marque, los demas se quedan igual
   function marcarProducto(id) {
     setProductos(
       productos.map((producto) =>
@@ -48,6 +49,7 @@ function App() {
 
   // ordena a-z o z-a, cada clic cambia al contrario
   function ordenarProductos() {
+    // hago una copia porque el estado no se puede cambiar directo
     const ordenados = [...productos].sort((a, b) =>
       ordenAscendente ? a.nombre.localeCompare(b.nombre) : b.nombre.localeCompare(a.nombre),
     )
@@ -55,28 +57,35 @@ function App() {
     setOrdenAscendente(!ordenAscendente)
   }
 
-  // cuento los productos que todavia no están completados
+  // cuento los productos que todavia no estan completados
   const pendientes = productos.filter((producto) => !producto.completado).length
 
   return (
     <main className="container">
       <h1>Lista de compras</h1>
 
-      {/* este componente es el formulario */}
-      <FormularioProducto onAgregar={agregarProducto} />
+      <FormularioProducto
+        // este componente es el formulario
+        onAgregar={agregarProducto}
+      />
 
-      {/* este es el botón de ordenar, el texto cambia segun el orden que toca */}
-      <button id="btnOrdenar" onClick={ordenarProductos}>
+      <button
+        // este es el botón de ordenar, el texto cambia segun el orden que toca
+        id="btnOrdenar"
+        onClick={ordenarProductos}
+      >
         {ordenAscendente ? 'Ordenar A-Z' : 'Ordenar Z-A'}
       </button>
 
-      {/* contador de productos pendientes */}
-      <p className="contador">
+      <p
+        // aqui se ve cuantos productos faltan por comprar
+        className="contador"
+      >
         {pendientes} {pendientes === 1 ? 'pendiente' : 'pendientes'}
       </p>
 
-      {/* esta es la lista de los productos */}
       <ListaProductos
+        // esta es la lista de los productos, le paso las funciones para marcar y eliminar
         productos={productos}
         onMarcar={marcarProducto}
         onEliminar={eliminarProducto}

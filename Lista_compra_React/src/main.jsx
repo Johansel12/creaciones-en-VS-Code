@@ -1,4 +1,4 @@
-// Punto de entrada: monta el componente principal dentro del div#root de index.html
+// aqui empieza todo, pone el componente App dentro del div root del index.html
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
